@@ -1,0 +1,31 @@
+# CommunityLink Web Application Configuration
+
+# Set default index file
+DirectoryIndex index.php
+
+# Enable URL rewriting (if needed for future features)
+RewriteEngine On
+
+# Security: Prevent access to sensitive files
+<Files "*.sql">
+    Order Allow,Deny
+    Deny from all
+</Files>
+
+<Files ".htaccess">
+    Order Allow,Deny
+    Deny from all
+</Files>
+
+# Prevent access to configuration files
+<FilesMatch "\.(ini|log|conf)$">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>
+
+# Set proper MIME types
+AddType application/x-httpd-php .php
+
+# Enable error pages (optional)
+ErrorDocument 404 /index.php
+ErrorDocument 403 /index.php
